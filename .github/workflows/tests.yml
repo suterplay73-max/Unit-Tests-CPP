@@ -1,29 +1,13 @@
-name: C++ Unit Tests
+name: Unit Tests
 
-on:
-  push:
-  pull_request:
-  workflow_dispatch:
-
-permissions:
-  contents: read
+on: push
 
 jobs:
   test:
     runs-on: ubuntu-24.04
-
     steps:
-      - name: Download repository
-        uses: actions/checkout@v6
-
-      - name: Install Google Test
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y g++ libgtest-dev
-
-      - name: Compile C++ code
-        run: |
-          g++ -std=c++17 tests.cpp -o tests -lgtest_main -lgtest -pthread
-
-      - name: Run unit tests
-        run: ./tests
+      - uses: actions/checkout@v6
+      - run: sudo apt-get update
+      - run: sudo apt-get install -y libgtest-dev
+      - run: g++ tests.cpp -o tests -lgtest_main -lgtest -pthread
+      - run: ./tests
