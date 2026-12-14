@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 
 int summa(int a, int b) {
-    return a + b;
+    return a - b;
 }
 
 int maksimums(int a, int b) {
